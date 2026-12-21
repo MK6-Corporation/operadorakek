@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>K&amp;K Operadora de Turismo | Pacotes saindo de Vitória</title>
+<meta name="description" content="Pacotes de viagem saindo de Vitória com aéreo, hotel e traslado. Área exclusiva para agências de viagens.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#29435c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="K&amp;K Operadora de Turismo">
+<meta property="og:title" content="K&amp;K Operadora de Turismo | Pacotes saindo de Vitória">
+<meta property="og:description" content="Pacotes de viagem saindo de Vitória com aéreo, hotel e traslado.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-tela="ini">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kk" viewBox="455 0 545 528"><circle cx="720" cy="264" r="261" fill="var(--c1,#29435c)"/><g fill="var(--c2,#fff)"><path d="M548 40 592 30 594 215 707 83H878L733 265 895 462 855 490 672 264 790 125H727L633 238H551Z"/><path d="M552 299H617L782 498C700 520 612 500 552 439Z"/></g><path fill="var(--c1,#29435c)" d="M552 322h31v8h-31zM552 333h47v8h-47zM552 345h61v8h-61z"/><path fill="#98cbe0" d="M913 136 981 131 881 258 995 397 929 406 810 264Z"/></symbol></svg>
+<header><div class="w">
+<a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#kk"/></svg><span>K&amp;K<small>Operadora de Turismo</small></span></a>
+<nav id="menu" aria-label="Principal"></nav>
+<div class="porta" role="navigation" aria-label="Área do site"><a href="#inicio" id="pB2C">Para viajar</a><a href="#agencias" id="pB2B">Para agências</a></div>
+</div></header>
+
+<main>
+<!-- VIAJANTES: INÍCIO -->
+<div id="vInicio">
+<section class="capa" id="inicio"><div class="w palco">
+<canvas id="terra" aria-hidden="true"></canvas><canvas id="globo" role="img" aria-label="Globo com as rotas que saem de Vitória. Escolha uma saída na lista de datas abaixo."></canvas>
+<div class="dito"><h1>Sua viagem sai de Vitória</h1>
+<p>Pacotes com aéreo, hotel e traslado, do feriado em Gramado aos 26 dias entre Japão, Coreia e Qatar.</p></div>
+<div class="mundo" id="mundo"></div>
+<a class="vez" id="vez"></a>
+</div>
+<div class="regua w"><button class="pausa" id="pausa" type="button">Pausar</button><ol id="regua" aria-label="Saídas por data"></ol></div></section>
+
+<section class="pac" id="pacotes"><div class="w">
+<h2>Escolha pela data</h2><p id="conta" aria-live="polite"></p></div>
+<div class="filtro w"><form id="fBusca" role="search">
+<div><label for="q">Destino</label><input id="q" type="search" placeholder="Gramado, Chile, resort" autocomplete="off"></div>
+<div><label for="mes">Mês de saída</label><select id="mes"></select></div>
+<div class="chips" id="tipos" role="group" aria-label="Tipo de pacote"><button type="button" data-t="" aria-pressed="true">Todos</button><button type="button" data-t="N" aria-pressed="false">Nacionais</button><button type="button" data-t="I" aria-pressed="false">Internacionais</button></div></form></div>
+<div class="w"><div id="grade"></div>
+<div class="vazio" id="vazio" hidden><p>Nenhuma saída com esse filtro.</p><button class="b s" id="limpa" type="button">Limpar filtros</button></div>
+</div></section>
+
+<section class="sobre" id="sobre"><figure><img src="img/equipe.jpg" alt="Equipe da K&amp;K com a bandeira da operadora na praia" loading="lazy" width="1200" height="648"></figure>
+<div class="x"><h2>Atendimento próximo, de quem viaja junto</h2>
+<p>A K&amp;K é uma operadora de Vitória. Desde 2018 junta a experiência de mais de 20 anos em turismo com um atendimento próximo, flexível e atento ao que cada cliente precisa.</p>
+<p>Montamos viagens nacionais, internacionais e cruzeiros, e somos uma representação da Mondiale.</p></div></section>
+</div>
+
+<!-- VIAJANTES: PÁGINA DO PACOTE -->
+<div id="vPacote" hidden></div>
+
+<!-- AGÊNCIAS -->
+<div id="vAgencias" hidden>
+<section class="ag" id="vPorta"><div class="w agt">
+<div><h1>Pacotes com bloqueio aéreo para sua agência vender</h1>
+<p>Esta área é só para agências de viagens. Faça o cadastro para ser cliente da operadora e acompanhar os pacotes que estamos disponibilizando.</p>
+<ul class="pas"><li><b>Envie o cadastro</b>Os dados da agência e de quem vai cuidar das reservas.</li><li><b>A K&amp;K confere</b>O atendimento é de segunda a sexta, das 10h às 18h.</li><li><b>Entre na área de membros</b>Saídas, noites, parcelas e valor à vista de cada pacote.</li></ul></div>
+<div class="cx"><div class="abas" role="navigation" aria-label="Acesso da agência"><a href="#agencias" id="aCad">Quero ser cliente</a><a href="#agencias-entrar" id="aEnt">Já sou cliente</a></div>
+<form id="fCad" novalidate>
+<div class="i"><label for="razao">Razão social</label><input id="razao" required autocomplete="organization"></div>
+<div><label for="fantasia">Nome fantasia</label><input id="fantasia" required></div>
+<div><label for="cnpj">CNPJ</label><input id="cnpj" required inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"></div>
+<div><label for="cadastur">Cadastur (opcional)</label><input id="cadastur"></div>
+<div><label for="resp">Responsável</label><input id="resp" required autocomplete="name"></div>
+<div><label for="mail">E-mail</label><input id="mail" type="email" required autocomplete="email"></div>
+<div><label for="zap">WhatsApp</label><input id="zap" type="tel" required placeholder="(27) 90000-0000" autocomplete="tel"></div>
+<div><label for="cidade">Cidade</label><input id="cidade" required></div>
+<div><label for="uf">Estado</label><select id="uf" required></select></div>
+<label class="i ck" for="ok"><input type="checkbox" id="ok" required><span>Autorizo a K&amp;K a usar estes dados para analisar meu cadastro e entrar em contato, conforme a <a href="#privacidade" target="_blank">política de privacidade</a>.</span></label>
+<p class="i er" id="eCad" role="alert" hidden></p>
+<button class="b i">Enviar cadastro</button></form>
+<div class="fim" id="fim" hidden tabindex="-1"><h2>Falta um passo</h2><p>Seus dados estão prontos em uma mensagem. Envie pelo WhatsApp para a K&amp;K receber o cadastro.</p><a class="b" id="zapCad" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="b s" type="button" id="volta">Corrigir dados</button></div>
+<form id="fEnt" novalidate hidden>
+<p class="i nota">O acesso é liberado pela K&amp;K depois da análise do cadastro.</p>
+<div class="i"><label for="lmail">E-mail da agência</label><input id="lmail" type="email" autocomplete="username"></div>
+<div class="i"><label for="lpass">Senha</label><input id="lpass" type="password" autocomplete="current-password"></div>
+<p class="i er" id="eEnt" role="alert" hidden></p>
+<button class="b i" id="bEnt">Entrar</button></form>
+</div></div></section>
+<section class="mem" id="vMembros" hidden><div class="mh"><div class="w"><div><h1>Pacotes para agências</h1><p>Todos com bloqueio aéreo. Valores por pessoa.</p></div><a class="b s" href="#agencias-entrar" id="sair">Sair</a></div></div>
+<div class="w"><div class="fil"><div><label for="qb">Buscar destino</label><input id="qb" type="search" autocomplete="off"></div><div><label for="ob">Ordenar por</label><select id="ob"><option value="d">Data de saída</option><option value="p">Menor valor à vista</option></select></div></div>
+<div id="lista"></div><p class="vazio" id="vazioB" hidden>Nenhum pacote encontrado.</p></div></section>
+</div>
+
+<!-- PRIVACIDADE -->
+<section class="priv" id="vPriv" hidden><div class="w">
+<h1>Política de privacidade</h1>
+<p>Como a K&amp;K Operadora de Turismo trata os dados de quem usa este site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+<h2>Quais dados pedimos</h2><p>Para ver os pacotes, nenhum. No cadastro de agências pedimos razão social, nome fantasia, CNPJ, Cadastur, nome do responsável, e-mail, WhatsApp, cidade e estado. O e-mail e a senha da área de membros são conferidos no seu próprio navegador e não são enviados a ninguém.</p>
+<h2>Para que usamos</h2><p>Para analisar o cadastro da agência e entrar em contato com ela.</p>
+<h2>Como os dados chegam até nós</h2><p>O formulário monta uma mensagem e abre o WhatsApp. Só recebemos os dados quando você envia essa mensagem. O WhatsApp tem a própria política de privacidade.</p>
+<h2>Serviços de terceiros</h2><p>As fontes do site são carregadas do Google Fonts, que recebe o endereço IP do seu aparelho.</p>
+<h2>Seus direitos</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados pelos contatos no fim desta página.</p>
+</div></section>
+
+<section class="cont" id="contato"><div class="w">
+<div><h2>Fale com a K&amp;K</h2><a class="b" id="zapGeral" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<div><h3>Atendimento</h3><p>Segunda a sexta, 10h às 18h<br><a href="tel:+5527995115485">(27) 99511-5485</a><br><a href="tel:+5527998202983">(27) 99820-2983</a><br><a href="https://www.instagram.com/kekoperadoradeturismo" target="_blank" rel="noopener">@kekoperadoradeturismo</a></p></div>
+<div><h3>Endereço</h3><p>Av. Des. Santos Neves, 601, loja 39<br>Praia Shopping, Praia do Canto<br>Vitória, ES, 29055-721</p></div>
+</div></section>
+</main>
+
+<footer><div class="w"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#kk"/></svg><span>K&amp;K<small>Operadora de Turismo</small></span></a><p>Valores por pessoa, sujeitos a disponibilidade e alteração sem aviso prévio. Fotos ilustrativas. © <span id="ano">2026</span> K&amp;K Operadora de Turismo. Uma representação da Mondiale. <a href="#privacidade">Política de privacidade</a></p></div></footer>
+
+<script src="pacotes.js"></script>
+<script src="membros.js"></script>
+<script src="mapa.js"></script>
+<script src="globo.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
