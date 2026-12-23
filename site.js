@@ -40,13 +40,15 @@ $('fBusca').onsubmit=ev=>{ev.preventDefault();vitrine()};
 $('limpa').onclick=()=>{$('q').value='';$('mes').value='';$('tipos').children[0].click()};
 
 /* página do pacote */
+const UF={'Vitória':'ES','Guarulhos':'SP','Congonhas':'SP','Navegantes':'SC','Galeão':'RJ','Salvador':'BA','Porto Alegre':'RS','Ilhéus':'BA','Recife':'PE','Manaus':'AM'}; // estado que aparece ao lado do aeroporto nos voos
+const aero=n=>e(n||'')+(UF[n]?' ('+UF[n]+')':'');
 const lista=(t,a,c='')=>a.length?`<div class="${c}"><h3>${t}</h3><ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`:'';
 const detalhe=p=>{
   const di=dt(p.iniRot);
   const dias=p.dias.map(([t,ps],i)=>{const d=new Date(di.getFullYear(),di.getMonth(),di.getDate()+i);return `<details${i===0?' open':''}><summary><b aria-label="Dia ${i+1}">${i+1}</b><span><small>${SEM[d.getDay()]}, ${z(d.getDate())}/${z(d.getMonth()+1)}</small>${e(t)}</span></summary><div>${ps.map(x=>`<p>${e(x)}</p>`).join('')}</div></details>`}).join('');
   const av=p.hosp.some(h=>h.linhas.some(l=>l[1]));
   const hosp=p.hosp.map(h=>`<div class="hot"><h3>${e(h.nome)}</h3><p>${e(h.cat)}</p><table${av?' class="av"':''}><thead><tr><th>Acomodação</th>${av?'<th>À vista</th>':''}<th>${av?'Parcelado sem juros':'Forma de pagamento'}</th></tr></thead><tbody>${h.linhas.map(l=>`<tr><td>${e(l[0])}</td>${av?`<td${l[1]?' data-l="À vista:"':''}>${l[1]?`<b>${e(l[1])}</b>`:''}</td>`:''}<td>${e(l[2])}</td></tr>`).join('')}</tbody></table></div>`).join('');
-  const voos=p.voos.length?`<section><h2>Voos previstos</h2><ul class="voos">${p.voos.map(([d,t,h])=>{const [tr,...n]=t.split(' · '),[de,pa]=tr.split(' → '),[sai,che]=h.split(' / ');return `<li><time>${e(d)}</time><div><b>${e(sai)}</b>${e(de)}</div><i>${e(n.join(' '))}</i><div><b>${e(che||'')}</b>${e(pa||'')}</div></li>`}).join('')}</ul></section>`:'';
+  const voos=p.voos.length?`<section><h2>Voos previstos</h2><ul class="voos">${p.voos.map(([d,t,h])=>{const [tr,...n]=t.split(' · '),[de,pa]=tr.split(' → '),[sai,che]=h.split(' / ');return `<li><time>${e(d)}</time><div><b>${aero(de)}</b>${e(sai)}</div><i>${e(n.join(' '))}</i><div><b>${aero(pa)}</b>${e(che||'')}</div></li>`}).join('')}</ul></section>`:'';
   const opc=p.opc.length?`<section class="op"><h2>Opcionais</h2><ul>${p.opc.map(o=>`<li><b>${e(o[0])}</b><b>${e(o[1])}</b><p>${e(o[2])}</p></li>`).join('')}</ul></section>`:'';
   const quero=zap('Olá! Tenho interesse no pacote '+p.nome+' ('+per(p)+'). Pode me passar mais informações?');
   const outras=ATIVOS.filter(o=>o.id!==p.id&&o.tipo===p.tipo).sort((a,b)=>Math.abs(dt(a.ini)-dt(p.ini))-Math.abs(dt(b.ini)-dt(p.ini))).slice(0,3);
